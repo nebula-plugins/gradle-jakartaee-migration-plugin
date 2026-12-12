@@ -30,9 +30,9 @@ internal class WebServicesMetadata : BasicApi(
     SPECIFICATION_TO_XML_WS_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.jws") // Repackaged OSGi bundle, appears to be EE 6
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.jws", moduleName = "javax.jws") // Repackaged OSGi bundle, appears to be EE 6
         private val JSR181 = ArtifactCoordinate("javax.jws", "jsr181") // 1.0
-        private val JSR181_API = ArtifactCoordinate("javax.jws", "jsr181-api") // 1.0-MR1
+        private val JSR181_API = ArtifactCoordinate("javax.jws", "jsr181-api", moduleName = "jsr181.api") // 1.0-MR1
         private val JAVAX = ArtifactCoordinate("javax.jws", "javax.jws-api") // 1.1
         private val JAKARTA = ArtifactCoordinate("jakarta.jws", "jakarta.jws-api") // 1.1.1 and later
 

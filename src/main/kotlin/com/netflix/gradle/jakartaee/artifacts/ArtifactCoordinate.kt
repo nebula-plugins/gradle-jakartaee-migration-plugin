@@ -19,13 +19,19 @@ package com.netflix.gradle.jakartaee.artifacts
 
 import java.io.Serializable
 
-internal data class ArtifactCoordinate(
+internal data class ArtifactCoordinate @JvmOverloads constructor(
     val group: String,
-    val name: String
+    val name: String,
+    val moduleName: String = group
 ) : Serializable {
     val notation = "${group}:${name}"
 
     override fun toString() = notation
+
+    // Module metadata must not affect dependency identity or coordinate-keyed lookups.
+    override fun equals(other: Any?): Boolean = other is ArtifactCoordinate && group == other.group && name == other.name
+
+    override fun hashCode(): Int = 31 * group.hashCode() + name.hashCode()
 
     fun withVersion(version: String) = ArtifactVersionCoordinate(this, ArtifactVersion(version))
 

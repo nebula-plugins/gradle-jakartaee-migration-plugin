@@ -30,9 +30,9 @@ internal class Deploy : BasicApi(
     SPECIFICATION_TO_DEPLOY_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.enterprise.deploy") // Repackaged OSGi bundle, appears to be EE 6
-        private val JAVAX = ArtifactCoordinate("javax.enterprise.deploy", "javax.enterprise.deploy-api") // 1.6, 1.7
-        private val JAKARTA = ArtifactCoordinate("jakarta.enterprise.deploy", "jakarta.enterprise.deploy-api") // 1.7.1 and later
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.enterprise.deploy", moduleName = "javax.enterprise.deploy") // Repackaged OSGi bundle, appears to be EE 6
+        private val JAVAX = ArtifactCoordinate("javax.enterprise.deploy", "javax.enterprise.deploy-api", moduleName = "javax.enterprise.deploy.api") // 1.6, 1.7
+        private val JAKARTA = ArtifactCoordinate("jakarta.enterprise.deploy", "jakarta.enterprise.deploy-api", moduleName = "jakarta.enterprise.deploy.api") // 1.7.1 and later
 
         private val SPECIFICATION_TO_DEPLOY_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.6.0"),

@@ -28,8 +28,8 @@ internal class XmlRegistry : BasicApi(
     SPECIFICATION_TO_XML_REGISTRY_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.xml.registry", "javax.xml.registry-api") // 1.0.4 through 1.0.8
-        private val JAKARTA = ArtifactCoordinate("jakarta.xml.registry", "jakarta.xml.registry-api") // 1.0.9 and later
+        private val JAVAX = ArtifactCoordinate("javax.xml.registry", "javax.xml.registry-api", moduleName = "javax.xml.registry.api") // 1.0.4 through 1.0.8
+        private val JAKARTA = ArtifactCoordinate("jakarta.xml.registry", "jakarta.xml.registry-api", moduleName = "jakarta.xml.registry.api") // 1.0.9 and later
 
         private val SPECIFICATION_TO_XML_REGISTRY_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.0.0"),

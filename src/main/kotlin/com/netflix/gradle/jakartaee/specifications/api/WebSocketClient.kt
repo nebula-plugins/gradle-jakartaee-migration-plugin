@@ -30,11 +30,11 @@ internal class WebSocketClient : ContainerProvidedApi(
     SPECIFICATION_TO_WS_CLIENT_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.websocket", "javax.websocket-client-api") // 1.0 through 1.1
-        private val JAKARTA = ArtifactCoordinate("jakarta.websocket", "jakarta.websocket-client-api") // 1.1.1 and later
+        private val JAVAX = ArtifactCoordinate("javax.websocket", "javax.websocket-client-api", moduleName = "javax.websocket.client.api") // 1.0 through 1.1
+        private val JAKARTA = ArtifactCoordinate("jakarta.websocket", "jakarta.websocket-client-api", moduleName = "jakarta.websocket.client") // 1.1.1 and later
 
-        private val TOMCAT = ArtifactCoordinate("org.apache.tomcat", "tomcat-websocket-client-api") // 10.1.0 and later
-        private val TOMCAT_EMBED_WS = ArtifactCoordinate("org.apache.tomcat.embed", "tomcat-embed-websocket") // 7.0.0 and later
+        private val TOMCAT = ArtifactCoordinate("org.apache.tomcat", "tomcat-websocket-client-api", moduleName = "jakarta.websocket.client") // 10.1.0 and later
+        private val TOMCAT_EMBED_WS = ArtifactCoordinate("org.apache.tomcat.embed", "tomcat-embed-websocket", moduleName = "org.apache.tomcat.embed.websocket") // 7.0.0 and later
 
         private val SPECIFICATION_TO_WS_CLIENT_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.0.0"),

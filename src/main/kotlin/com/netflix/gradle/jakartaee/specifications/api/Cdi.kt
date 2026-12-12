@@ -30,9 +30,9 @@ internal class Cdi : BasicApi(
     SPECIFICATION_TO_CDI_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.enterprise", "cdi-api") // 1.0 through 2.0
-        private val JAKARTA_ORPHANED = ArtifactCoordinate("jakarta.enterprise", "cdi-api") // 3.0.0-M3
-        private val JAKARTA = ArtifactCoordinate("jakarta.enterprise", "jakarta.enterprise.cdi-api") // 2.0.1 and later
+        private val JAVAX = ArtifactCoordinate("javax.enterprise", "cdi-api", moduleName = "cdi.api") // 1.0 through 2.0
+        private val JAKARTA_ORPHANED = ArtifactCoordinate("jakarta.enterprise", "cdi-api", moduleName = "cdi.api") // 3.0.0-M3
+        private val JAKARTA = ArtifactCoordinate("jakarta.enterprise", "jakarta.enterprise.cdi-api", moduleName = "jakarta.cdi") // 2.0.1 and later
 
         private val SPECIFICATION_TO_CDI_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.1.0"),

@@ -28,7 +28,7 @@ internal class Batch : BasicApi(
     SPECIFICATION_TO_BATCH_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.batch", "javax.batch-api") // 1.0 through 1.0.1
+        private val JAVAX = ArtifactCoordinate("javax.batch", "javax.batch-api", moduleName = "javax.batch.api") // 1.0 through 1.0.1
         private val JAKARTA = ArtifactCoordinate("jakarta.batch", "jakarta.batch-api") // 1.0.1 and later
 
         private val SPECIFICATION_TO_BATCH_VERSION = mapOf(

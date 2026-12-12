@@ -28,8 +28,8 @@ internal class Security : BasicApi(
     SPECIFICATION_TO_SECURITY_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.security.enterprise", "javax.security.enterprise-api") // 1.0
-        private val JAKARTA = ArtifactCoordinate("jakarta.security.enterprise", "jakarta.security.enterprise-api") // 1.0.1 and later
+        private val JAVAX = ArtifactCoordinate("javax.security.enterprise", "javax.security.enterprise-api", moduleName = "javax.security.enterprise.api") // 1.0
+        private val JAKARTA = ArtifactCoordinate("jakarta.security.enterprise", "jakarta.security.enterprise-api", moduleName = "jakarta.security") // 1.0.1 and later
 
         private val SPECIFICATION_TO_SECURITY_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.0.0"),

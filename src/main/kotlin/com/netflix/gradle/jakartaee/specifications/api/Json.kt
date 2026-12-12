@@ -28,7 +28,7 @@ internal class Json : BasicApi(
     SPECIFICATION_TO_JSON_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.json", "javax.json-api") // 1.0 through 1.1.4
+        private val JAVAX = ArtifactCoordinate("javax.json", "javax.json-api", moduleName = "java.json") // 1.0 through 1.1.4
         private val JAKARTA = ArtifactCoordinate("jakarta.json", "jakarta.json-api") // 1.1.5 and later
 
         private val SPECIFICATION_TO_JSON_VERSION = mapOf(

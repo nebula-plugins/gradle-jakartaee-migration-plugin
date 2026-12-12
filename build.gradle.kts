@@ -26,6 +26,7 @@ dependencies {
     implementation ("org.apache.tomcat:jakartaee-migration:1.0.6:shaded") {
         exclude(group = "*", module = "*")
     }
+    testImplementation("org.ow2.asm:asm-tree:9.10.1")
     testImplementation("org.spockframework:spock-junit4:2.4-groovy-4.0")
     testImplementation(platform("org.junit:junit-bom:5.14.3"))
 }

@@ -28,8 +28,8 @@ internal class Concurrent : BasicApi(
     SPECIFICATION_TO_CONCURRENT_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.enterprise.concurrent", "javax.enterprise.concurrent-api") // 1.0, 1.1
-        private val JAKARTA = ArtifactCoordinate("jakarta.enterprise.concurrent", "jakarta.enterprise.concurrent-api") // 1.1.1 and later
+        private val JAVAX = ArtifactCoordinate("javax.enterprise.concurrent", "javax.enterprise.concurrent-api", moduleName = "javax.enterprise.concurrent.api") // 1.0, 1.1
+        private val JAKARTA = ArtifactCoordinate("jakarta.enterprise.concurrent", "jakarta.enterprise.concurrent-api", moduleName = "jakarta.concurrency") // 1.1.1 and later
 
         private val SPECIFICATION_TO_CONCURRENT_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.0.0"),

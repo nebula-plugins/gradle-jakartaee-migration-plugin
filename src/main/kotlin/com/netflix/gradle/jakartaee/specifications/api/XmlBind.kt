@@ -30,11 +30,11 @@ internal class XmlBind : BasicApi(
     SPECIFICATION_TO_XML_BIND_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.xml.bind") // Repackaged OSGi bundle, appears to be EE 6
-        private val JAVAX_LEGACY = ArtifactCoordinate("javax.xml", "jaxb-api") // 1.0.1, 1.0.5, 2.0, 2.1. 2.0 relocates to javax.xml.bind
-        private val JAVAX = ArtifactCoordinate("javax.xml.bind","jaxb-api") // 1.0 through 2.3.1
-        private val JAVAX_OSGI = ArtifactCoordinate("javax.xml.bind","jaxb-api-osgi") // 2.2.1 through 2.2.7
-        private val JAKARTA = ArtifactCoordinate("jakarta.xml.bind","jakarta.xml.bind-api") // 2.3.2 and later
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.xml.bind", moduleName = "javax.xml.bind") // Repackaged OSGi bundle, appears to be EE 6
+        private val JAVAX_LEGACY = ArtifactCoordinate("javax.xml", "jaxb-api", moduleName = "jaxb.api") // 1.0.1, 1.0.5, 2.0, 2.1. 2.0 relocates to javax.xml.bind
+        private val JAVAX = ArtifactCoordinate("javax.xml.bind", "jaxb-api", moduleName = "java.xml.bind") // 1.0 through 2.3.1
+        private val JAVAX_OSGI = ArtifactCoordinate("javax.xml.bind", "jaxb-api-osgi", moduleName = "jaxb.api.osgi") // 2.2.1 through 2.2.7
+        private val JAKARTA = ArtifactCoordinate("jakarta.xml.bind", "jakarta.xml.bind-api") // 2.3.2 and later
 
         private val SPECIFICATION_TO_XML_BIND_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("2.2.0"),

@@ -32,6 +32,36 @@ internal interface Specification : ComponentMetadataRule {
 
     companion object {
         val IMPLEMENTATIONS: List<Specification> = Api.IMPLEMENTATIONS + Impl.IMPLEMENTATIONS
+
+        val MODULE_REPLACEMENTS: Map<String, String> by lazy {
+            val targets = IMPLEMENTATIONS.associateWith { specification ->
+                specification.coordinates.filter { specification.artifactType(it) != ArtifactType.EMBED }
+                    .associateWith { coordinate ->
+                        specification.implementationForSpecification(SpecificationVersion.EE10, coordinate).module.moduleName
+                    }
+            }
+            val canonicalNames = targets.values.flatMap { it.values }.toSet()
+            fun collect(specifications: List<Specification>): Map<String, String> {
+                val replacements = mutableMapOf<String, String>()
+                specifications.forEach { specification ->
+                    targets.getValue(specification).forEach { (coordinate, target) ->
+                        // Older releases without module metadata use the Maven artifact filename.
+                        val automaticName = coordinate.name.replace(Regex("[^A-Za-z0-9]+"), ".").trim('.')
+                        listOf(coordinate.moduleName, automaticName).forEach { source ->
+                            if (source !in canonicalNames || source == target) {
+                                val previous = replacements.put(source, target)
+                                check(previous == null || previous == target) {
+                                    "Conflicting module replacements for $source: $previous and $target"
+                                }
+                            }
+                        }
+                    }
+                }
+                return replacements
+            }
+            // Old bundles can share an API's identity. References to that shared name remain API references.
+            collect(Impl.IMPLEMENTATIONS) + collect(Api.IMPLEMENTATIONS) + canonicalNames.associateWith { it }
+        }
     }
 
     /**
@@ -61,6 +91,11 @@ internal interface Specification : ComponentMetadataRule {
     fun implementationVersionFor(artifactVersion: ArtifactVersionCoordinate): ArtifactVersion
 
     fun implementationForSpecification(specificationVersion: SpecificationVersion): ArtifactVersionCoordinate
+
+    fun implementationForSpecification(
+        specificationVersion: SpecificationVersion,
+        coordinate: ArtifactCoordinate
+    ): ArtifactVersionCoordinate = implementationForSpecification(specificationVersion)
 
     fun configureCapabilities(dependencies: DependencyHandler) {
         val components = dependencies.components
@@ -109,10 +144,10 @@ internal interface Specification : ComponentMetadataRule {
 
     fun substitute(configuration: Configuration) {
         configuration.resolutionStrategy.dependencySubstitution {
-            val jakartaImplementation = implementationForSpecification(SpecificationVersion.EE10)
-            val to = module(jakartaImplementation.notation)
             javaxCoordinates.forEach { coordinate ->
+                val jakartaImplementation = implementationForSpecification(SpecificationVersion.EE10, coordinate)
                 val from = module(coordinate.notation)
+                val to = module(jakartaImplementation.notation)
                 substitute(from).using(to).because("At least Jakarta EE 10 is required")
             }
         }

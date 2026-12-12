@@ -31,7 +31,7 @@ internal class Activation : BasicApi(
 ) {
     companion object {
         private val SUN_JAVAX = ArtifactCoordinate("com.sun.activation", "javax.activation-api") // 1.2.0
-        private val JAVAX = ArtifactCoordinate("javax.activation", "javax.activation-api") // 1.2.0
+        private val JAVAX = ArtifactCoordinate("javax.activation", "javax.activation-api", moduleName = "java.activation") // 1.2.0
         private val JAKARTA = ArtifactCoordinate("jakarta.activation", "jakarta.activation-api") // 1.2.1 and later
 
         private val SPECIFICATION_TO_ACTIVATION_VERSION = mapOf(

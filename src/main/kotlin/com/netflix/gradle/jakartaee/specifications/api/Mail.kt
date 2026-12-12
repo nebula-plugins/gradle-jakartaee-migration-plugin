@@ -30,8 +30,8 @@ internal class Mail : BasicApi(
     SPECIFICATION_TO_MAIL_VERSION
 ) {
     companion object {
-        private val SUN_MAILAPI = ArtifactCoordinate("com.sun.mail", "mailapi") // 1.4.4 through 1.6.2
-        private val JAVAX_MAILAPI = ArtifactCoordinate("javax.mail", "mailapi") // 1.4.2, 1.4.3
+        private val SUN_MAILAPI = ArtifactCoordinate("com.sun.mail", "mailapi", moduleName = "jakarta.mail") // 1.4.4 through 1.6.2
+        private val JAVAX_MAILAPI = ArtifactCoordinate("javax.mail", "mailapi", moduleName = "mailapi") // 1.4.2, 1.4.3
         private val JAVAX = ArtifactCoordinate("javax.mail", "mail-api") // 1.4.4 through 1.6.2
         private val JAKARTA = ArtifactCoordinate("jakarta.mail", "jakarta.mail-api") // 1.6.3 and later
 

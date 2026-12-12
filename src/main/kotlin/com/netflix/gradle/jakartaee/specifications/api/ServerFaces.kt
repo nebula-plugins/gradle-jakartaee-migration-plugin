@@ -30,9 +30,9 @@ internal class ServerFaces : BasicApi(
     SPECIFICATION_TO_FACES_VERSION
 ) {
     companion object {
-        private val JAVAX_LEGACY = ArtifactCoordinate("javax.faces", "jsf-api") // 1.0 through 2.1
-        private val JAVAX = ArtifactCoordinate("javax.faces", "javax.faces-api") // 2.1 through 2.3
-        private val JAKARTA = ArtifactCoordinate("jakarta.faces", "jakarta.faces-api") // 2.3.1 and later
+        private val JAVAX_LEGACY = ArtifactCoordinate("javax.faces", "jsf-api", moduleName = "jsf.api") // 1.0 through 2.1
+        private val JAVAX = ArtifactCoordinate("javax.faces", "javax.faces-api", moduleName = "javax.faces.api") // 2.1 through 2.3
+        private val JAKARTA = ArtifactCoordinate("jakarta.faces", "jakarta.faces-api", moduleName = "jakarta.faces.api") // 2.3.1 and later
 
         private val SPECIFICATION_TO_FACES_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("2.2.0"),

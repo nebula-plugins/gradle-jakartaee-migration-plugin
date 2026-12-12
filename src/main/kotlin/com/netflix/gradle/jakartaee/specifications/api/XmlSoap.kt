@@ -30,10 +30,10 @@ internal class XmlSoap : BasicApi(
     SPECIFICATION_TO_XML_SOAP_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.xml.soap") // Repackaged OSGi bundle, appears to be EE 6
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.xml.soap", moduleName = "javax.xml.soap") // Repackaged OSGi bundle, appears to be EE 6
         private val SAAJ_1_X = ArtifactCoordinate("javax.xml", "saaj-api") // 1.2. 1.3 relocates to javax.xml.soap
-        private val SAAJ = ArtifactCoordinate("javax.xml.soap", "saaj-api") // 1.3 through 1.3.5
-        private val JAVAX = ArtifactCoordinate("javax.xml.soap", "javax.xml.soap-api") // 1.3.5 through 1.4.0
+        private val SAAJ = ArtifactCoordinate("javax.xml.soap", "saaj-api", moduleName = "saaj.api") // 1.3 through 1.3.5
+        private val JAVAX = ArtifactCoordinate("javax.xml.soap", "javax.xml.soap-api", moduleName = "java.xml.soap") // 1.3.5 through 1.4.0
         private val JAKARTA = ArtifactCoordinate("jakarta.xml.soap", "jakarta.xml.soap-api") // 1.4.1 and later
 
         private val SPECIFICATION_TO_XML_SOAP_VERSION = mapOf(

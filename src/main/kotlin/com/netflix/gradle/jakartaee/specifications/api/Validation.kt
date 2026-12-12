@@ -28,7 +28,7 @@ internal class Validation : BasicApi(
     SPECIFICATION_TO_VALIDATION_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.validation", "validation-api") // 1.0.Beta3 through 2.0.1.Final
+        private val JAVAX = ArtifactCoordinate("javax.validation", "validation-api", moduleName = "java.validation") // 1.0.Beta3 through 2.0.1.Final
         private val JAKARTA = ArtifactCoordinate("jakarta.validation", "jakarta.validation-api") // 2.0.1 and later
 
         private val SPECIFICATION_TO_VALIDATION_VERSION = mapOf(

@@ -31,11 +31,11 @@ internal class Management : BasicApi(
 ) {
     companion object {
         private val GLASSFISH =
-            ArtifactCoordinate("org.glassfish", "javax.management.j2ee") // Repackaged OSGi bundle, appears to be EE 6
+            ArtifactCoordinate("org.glassfish", "javax.management.j2ee", moduleName = "javax.management.j2ee") // Repackaged OSGi bundle, appears to be EE 6
         private val JAVAX =
-            ArtifactCoordinate("javax.management.j2ee", "javax.management.j2ee-api") // 1.1 through 1.1.2
+            ArtifactCoordinate("javax.management.j2ee", "javax.management.j2ee-api", moduleName = "javax.management.j2ee.api") // 1.1 through 1.1.2
         private val JAKARTA =
-            ArtifactCoordinate("jakarta.management.j2ee", "jakarta.management.j2ee-api") // 1.1.3 and later
+            ArtifactCoordinate("jakarta.management.j2ee", "jakarta.management.j2ee-api", moduleName = "jakarta.management.j2ee.api") // 1.1.3 and later
 
         private val SPECIFICATION_TO_MANAGEMENT_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.1.0"),
