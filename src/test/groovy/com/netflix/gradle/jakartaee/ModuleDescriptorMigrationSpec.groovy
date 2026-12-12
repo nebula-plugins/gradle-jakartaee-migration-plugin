@@ -17,15 +17,24 @@
 
 package com.netflix.gradle.jakartaee
 
+import org.apache.tomcat.jakartaee.ClassConverter
+import org.apache.tomcat.jakartaee.EESpecProfiles
 import org.objectweb.asm.ClassWriter
 import org.objectweb.asm.Opcodes
 import spock.lang.Specification
+import spock.lang.TempDir
 import spock.lang.Unroll
+
+import java.util.jar.JarEntry
+import java.util.jar.JarOutputStream
 
 import static ModuleDescriptorTransformSpec.*
 
 class ModuleDescriptorMigrationSpec extends Specification {
     private final migration = new ModuleDescriptorMigration()
+
+    @TempDir
+    File temporaryDirectory
 
     @Unroll
     def 'requirement merge preserves linkage semantics: #left and #right'() {
@@ -100,7 +109,7 @@ class ModuleDescriptorMigrationSpec extends Specification {
         jdkCanRead(bytes)
     }
 
-    def 'annotation types migrate without changing shared string constants or unrelated metadata'() {
+    def 'namespace conversion delegates to the same Tomcat converter as ordinary classes'() {
         given:
         def writer = new ClassWriter(0)
         writer.visit(Opcodes.V9, Opcodes.ACC_MODULE, 'module-info', null, null, null)
@@ -121,22 +130,53 @@ class ModuleDescriptorMigrationSpec extends Specification {
         writer.visitEnd()
 
         when:
+        def ordinaryOutput = new ByteArrayOutputStream()
+        new ClassConverter().convert('module-info.class', new ByteArrayInputStream(writer.toByteArray()),
+            ordinaryOutput, EESpecProfiles.EE)
+        def ordinary = readDescriptor(ordinaryOutput.toByteArray())
+        def ordinaryValues = ordinary.visibleAnnotations.first().values.collate(2).collectEntries { [(it[0]): it[1]] }
         def bytes = migration.rewrite(writer.toByteArray())
         def node = readDescriptor(bytes)
         def result = node.visibleAnnotations.first()
         def values = result.values.collate(2).collectEntries { [(it[0]): it[1]] }
 
         then:
-        node.sourceFile == 'javax.ws.rs.java'
-        node.module.version == 'javax.ws.rs'
+        node.sourceFile == ordinary.sourceFile
+        node.module.version == ordinary.module.version
         node.module.name == 'jakarta.ws.rs'
         result.desc == 'Ljakarta/ws/rs/Marker;'
-        values.literal == 'Ljavax/ws/rs/Marker;'
+        values.literal == ordinaryValues.literal
         values.type.descriptor == '[Ljakarta/ws/rs/Provider;'
         values.choice.toList() == ['Ljakarta/ws/rs/Choice;', 'VALUE']
         values.nested.first().desc == 'Ljakarta/ws/rs/Nested;'
-        values.nested.first().values == ['value', 'javax.ws.rs']
+        values.nested.first().values == ordinaryValues.nested.first().values
         jdkCanRead(bytes)
+    }
+
+    def 'descriptor handling does not open nested archives or inspect ordinary classes'() {
+        given:
+        def archive = new File(temporaryDirectory, 'library.jar')
+        def opaque = 'not an archive or class file'.bytes
+        new JarOutputStream(new FileOutputStream(archive)).withCloseable { jar ->
+            [
+                'module-info.class': descriptor([['java.ws.rs', 0]]),
+                'lib/opaque.jar': opaque,
+                'example/Opaque.class': opaque
+            ].each { name, bytes ->
+                jar.putNextEntry(new JarEntry(name))
+                jar.write(bytes)
+                jar.closeEntry()
+            }
+        }
+
+        when:
+        def changed = migration.rewriteArchive(archive.toPath())
+
+        then:
+        changed
+        readDescriptor(entry(archive, 'module-info.class')).module.requires*.module == ['java.base', 'jakarta.ws.rs']
+        entry(archive, 'lib/opaque.jar') == opaque
+        entry(archive, 'example/Opaque.class') == opaque
     }
 
     def 'unaffected descriptors are returned byte for byte'() {

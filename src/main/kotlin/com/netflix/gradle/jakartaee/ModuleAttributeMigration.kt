@@ -26,7 +26,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 
 internal object ModuleAttributeMigration {
-    fun rewrite(module: Module, pool: ConstantPool, canonical: IntArray, packageTargets: Map<Int, List<Int>>): Attribute {
+    fun rewrite(module: Module, pool: ConstantPool, canonical: IntArray): Attribute {
         // Bundled BCEL can parse Module attributes but has no public editing API for their tables.
         // Rebuild only this payload (JVMS 4.7.25), then let BCEL parse and serialize the class.
         val serialized = ByteArrayOutputStream()
@@ -57,11 +57,8 @@ internal object ModuleAttributeMigration {
         }
         repeat(2) {
             val directives = input.readTable {
-                QualifiedDirective(readUnsignedShort(), readUnsignedShort(),
+                QualifiedDirective(canonical[readUnsignedShort()], readUnsignedShort(),
                     readTable { canonical[readUnsignedShort()] })
-            }.flatMap { directive ->
-                (packageTargets[directive.packaze] ?: listOf(directive.packaze))
-                    .map { directive.copy(packaze = canonical[it]) }
             }.groupBy { it.packaze }.values.map { entries ->
                 QualifiedDirective(entries.first().packaze,
                     entries.fold(0) { flags, entry -> flags or entry.flags },

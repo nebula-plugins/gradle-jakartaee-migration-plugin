@@ -150,15 +150,16 @@ dependencies {
         provider.visibleAnnotations*.desc.contains('Ljakarta/ws/rs/ext/Provider;')
     }
 
-    def 'descriptors in nested archives are migrated'() {
+    def 'descriptor handling is limited to the library module rather than nested archives'() {
         given:
         def nested = new ByteArrayOutputStream()
+        def original = descriptor(REST_ALIASES.collect { [it, Opcodes.ACC_STATIC_PHASE] })
         new JarOutputStream(nested).withCloseable { jar ->
             jar.putNextEntry(new JarEntry('module-info.class'))
-            jar.write(descriptor(REST_ALIASES.collect { [it, Opcodes.ACC_STATIC_PHASE] }))
+            jar.write(original)
             jar.closeEntry()
         }
-        fixtureJar('module-info.class', descriptor([['java.logging', 0]]), ['lib/provider.jar': nested.toByteArray()])
+        fixtureJar('module-info.class', descriptor([['java.ws.rs', 0]]), ['lib/provider.jar': nested.toByteArray()])
 
         when:
         def output = resolvedRuntimeClasspathFiles().first()
@@ -167,7 +168,8 @@ dependencies {
         def bytes = entry(nestedOutput, 'module-info.class')
 
         then:
-        readDescriptor(bytes).module.requires*.module == ['java.base', 'jakarta.ws.rs']
+        bytes == original
+        readDescriptor(entry(output, 'module-info.class')).module.requires*.module == ['java.base', 'jakarta.ws.rs']
         jdkCanRead(bytes)
     }
 
@@ -255,40 +257,35 @@ dependencies {
 
     @Requires({ JavaVersion.current().isJava9Compatible() })
     @Unroll
-    def 'package directives follow selective annotation conversion with retained classes #retainUnconverted'() {
+    def 'package directives use the same namespace conversion as ordinary classes in #sourcePackage'() {
         given:
         def writer = new ClassWriter(0)
         writer.visit(Opcodes.V9, Opcodes.ACC_MODULE, 'module-info', null, null, null)
         def module = writer.visitModule('example.provider', 0, null)
         module.visitRequire('java.base', Opcodes.ACC_MANDATED, null)
-        module.visitPackage('javax/annotation')
-        module.visitExport('javax/annotation', 0)
+        module.visitPackage(sourcePackage)
+        module.visitExport(sourcePackage, 0)
         module.visitEnd()
         writer.visitEnd()
-        def entries = [:]
-        def names = retainUnconverted ? ['Resource', 'Nonnull'] : ['Resource']
-        names.each { name ->
-            def annotation = new ClassWriter(0)
-            annotation.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_INTERFACE | Opcodes.ACC_ABSTRACT | Opcodes.ACC_ANNOTATION,
-                'javax/annotation/' + name, null, 'java/lang/Object', ['java/lang/annotation/Annotation'] as String[])
-            annotation.visitEnd()
-            entries['javax/annotation/' + name + '.class'] = annotation.toByteArray()
-        }
-        fixtureJar('module-info.class', writer.toByteArray(), entries)
+        def ordinary = new ClassWriter(0)
+        ordinary.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC, sourcePackage + '/Example', null, 'java/lang/Object', null)
+        ordinary.visitEnd()
+        fixtureJar('module-info.class', writer.toByteArray(), [(sourcePackage + '/Example.class'): ordinary.toByteArray()])
 
         when:
         def files = resolvedRuntimeClasspathFiles()
         def migrated = readDescriptor(entry(files.first(), 'module-info.class')).module
 
         then:
-        migrated.exports*.packaze.toSet() == expectedPackages
-        migrated.packages.toSet() == expectedPackages
+        migrated.exports*.packaze == [expectedPackage]
+        migrated.packages == [expectedPackage]
+        readDescriptor(entry(files.first(), expectedPackage + '/Example.class')).name == expectedPackage + '/Example'
         runModuleProbe(files, 'example.provider', false).contains('resolved example.provider')
 
         where:
-        retainUnconverted | expectedPackages
-        false             | ['jakarta/annotation'].toSet()
-        true              | ['jakarta/annotation', 'javax/annotation'].toSet()
+        sourcePackage   | expectedPackage
+        'javax/ws/rs'   | 'jakarta/ws/rs'
+        'javax/servlet' | 'jakarta/servlet'
     }
 
     private static byte[] readerImplementation() {
