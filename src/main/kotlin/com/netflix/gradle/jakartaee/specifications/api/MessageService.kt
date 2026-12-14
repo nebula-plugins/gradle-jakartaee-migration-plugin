@@ -30,11 +30,11 @@ internal class MessageService : BasicApi(
     SPECIFICATION_TO_JMS_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.jms") // Repackaged OSGi bundle, appears to be EE 6
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.jms", moduleName = "javax.jms") // Repackaged OSGi bundle, appears to be EE 6
         private val JMS = ArtifactCoordinate("jms", "jms") // 1.0.2. 1.1 relocates to javax.jms:jms
         private val JMS_1_1 = ArtifactCoordinate("javax.jms", "jms") // 1.1
-        private val JAVAX = ArtifactCoordinate("javax.jms", "javax.jms-api") // 2.0 through 2.0.1
-        private val JAKARTA = ArtifactCoordinate("jakarta.jms", "jakarta.jms-api") // 2.0.2 and later
+        private val JAVAX = ArtifactCoordinate("javax.jms", "javax.jms-api", moduleName = "javax.jms.api") // 2.0 through 2.0.1
+        private val JAKARTA = ArtifactCoordinate("jakarta.jms", "jakarta.jms-api", moduleName = "jakarta.messaging") // 2.0.2 and later
 
         private val SPECIFICATION_TO_JMS_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("2.0.0"),

@@ -30,12 +30,12 @@ internal class Authentication : ContainerProvidedApi(
     SPECIFICATION_TO_AUTH_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.security.auth.message") // Repackaged OSGi bundle, appears to be EE 6
-        private val JAVAX = ArtifactCoordinate("javax.security.auth.message", "javax.security.auth.message-api") // 1.0 through 1.1.1
-        private val JAKARTA_LEGACY = ArtifactCoordinate("jakarta.security.auth.message", "jakarta.security.auth.message-api") // 1.1.2 through 1.1.3
-        private val JAKARTA = ArtifactCoordinate("jakarta.authentication", "jakarta.authentication-api") // 2.0.0 and later
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.security.auth.message", moduleName = "javax.security.auth.message") // Repackaged OSGi bundle, appears to be EE 6
+        private val JAVAX = ArtifactCoordinate("javax.security.auth.message", "javax.security.auth.message-api", moduleName = "javax.security.auth.message.api") // 1.0 through 1.1.1
+        private val JAKARTA_LEGACY = ArtifactCoordinate("jakarta.security.auth.message", "jakarta.security.auth.message-api", moduleName = "java.security.auth.message") // 1.1.2 through 1.1.3
+        private val JAKARTA = ArtifactCoordinate("jakarta.authentication", "jakarta.authentication-api", moduleName = "jakarta.security.auth.message") // 2.0.0 and later
 
-        private val TOMCAT = ArtifactCoordinate("org.apache.tomcat", "tomcat-jaspic-api") // 8.5 and later
+        private val TOMCAT = ArtifactCoordinate("org.apache.tomcat", "tomcat-jaspic-api", moduleName = "jakarta.security.auth.message") // 8.5 and later
 
         private val SPECIFICATION_TO_AUTH_VERSION = mapOf(
             SpecificationVersion.EE8 to ArtifactVersion("1.1.0"),

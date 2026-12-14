@@ -28,8 +28,8 @@ internal class ServerFaces : BasicImpl(
     SPECIFICATION_TO_FACES_VERSION
 ) {
     companion object {
-        private val JAVAX_GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.faces") // Bundle. 2.1.2 through 2.2.20
-        private val JAKARTA_GLASSFISH = ArtifactCoordinate("org.glassfish", "jakarta.faces") // Bundle. 2.3.9 and later
+        private val JAVAX_GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.faces", moduleName = "javax.faces") // Bundle. 2.1.2 through 2.2.20
+        private val JAKARTA_GLASSFISH = ArtifactCoordinate("org.glassfish", "jakarta.faces", moduleName = "jakarta.faces") // Bundle. 2.3.9 and later
 
         private val SPECIFICATION_TO_FACES_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("2.2.0"),

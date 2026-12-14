@@ -19,6 +19,7 @@ package com.netflix.gradle.jakartaee.specifications.impl
 
 import com.netflix.gradle.jakartaee.artifacts.ArtifactCoordinate
 import com.netflix.gradle.jakartaee.artifacts.ArtifactVersion
+import com.netflix.gradle.jakartaee.artifacts.ArtifactVersionCoordinate
 import com.netflix.gradle.jakartaee.specifications.SpecificationVersion
 import org.gradle.api.Action
 import org.gradle.api.artifacts.Configuration
@@ -42,7 +43,7 @@ internal class XmlBind : BasicImpl(
     SPECIFICATION_TO_XML_BIND_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish.jaxb", "jaxb-runtime")
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish.jaxb", "jaxb-runtime", moduleName = "org.glassfish.jaxb.runtime")
         private val SUN = ArtifactCoordinate("com.sun.xml.bind", "jaxb-impl")
 
         private val SPECIFICATION_TO_XML_BIND_VERSION = mapOf(
@@ -60,19 +61,26 @@ internal class XmlBind : BasicImpl(
         ).apply { isAccessible = true }
     }
 
+    override fun implementationForSpecification(
+        specificationVersion: SpecificationVersion,
+        coordinate: ArtifactCoordinate
+    ): ArtifactVersionCoordinate {
+        val module = coordinates.first { it == coordinate }
+        return module.withVersion(implementationForSpecification(specificationVersion).version)
+    }
+
     override fun substitute(configuration: Configuration) {
-        val coordinates = listOf(SUN, GLASSFISH)
         val substitutionAction = Action<DependencySubstitution> {
             val requested = requested
             if (requested is ModuleComponentSelector) {
                 val moduleIdentifier = requested.moduleIdentifier
                 val coordinate = ArtifactCoordinate(moduleIdentifier.group, moduleIdentifier.name)
                     .withVersion(requested.version)
-                val minVersion = SPECIFICATION_TO_XML_BIND_VERSION[SpecificationVersion.EE10]!!
-                if (coordinates.contains(coordinate.module) && coordinate.version < minVersion) {
-                    val message = "At least Jakarta EE 10 is required"
-                    val target = coordinate.module.withVersion(minVersion)
-                    useTarget(target.notation, message)
+                if (coordinates.contains(coordinate.module)) {
+                    val target = implementationForSpecification(SpecificationVersion.EE10, coordinate.module)
+                    if (coordinate.version < target.version) {
+                        useTarget(target.notation, "At least Jakarta EE 10 is required")
+                    }
                 }
             }
         }

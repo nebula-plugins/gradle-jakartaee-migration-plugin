@@ -30,10 +30,10 @@ internal class Activation : BasicImpl(
     SPECIFICATION_TO_ACTIVATION_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.activation") // Repackaged OSGi bundle, appears to be EE 6
-        private val JAVAX = ArtifactCoordinate("javax.activation", "activation") // 1.0.2 through 1.1.1. jaf:activation relocates here
-        private val JAKARTA_SUN = ArtifactCoordinate("com.sun.activation", "jakarta.activation") // 1.2.1 through 2.0.1
-        private val ANGUS = ArtifactCoordinate(" org.eclipse.angus", "angus-activation")  // Eclipse Implementation
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.activation", moduleName = "javax.activation") // Repackaged OSGi bundle, appears to be EE 6
+        private val JAVAX = ArtifactCoordinate("javax.activation", "activation", moduleName = "activation") // 1.0.2 through 1.1.1. jaf:activation relocates here
+        private val JAKARTA_SUN = ArtifactCoordinate("com.sun.activation", "jakarta.activation", moduleName = "jakarta.activation") // 1.2.1 through 2.0.1
+        private val ANGUS = ArtifactCoordinate("org.eclipse.angus", "angus-activation", moduleName = "org.eclipse.angus.activation")  // Eclipse Implementation
 
         private val SPECIFICATION_TO_ACTIVATION_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.1.0"), // Inferred from com.sun.mail:javax.mail:1.5.0

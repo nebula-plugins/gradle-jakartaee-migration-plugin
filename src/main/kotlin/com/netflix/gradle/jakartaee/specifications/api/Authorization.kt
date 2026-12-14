@@ -30,10 +30,10 @@ internal class Authorization : BasicApi(
     SPECIFICATION_TO_AUTHORIZATION_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.security.jacc") // Repackaged OSGi bundle, appears to be EE 6
-        private val JAVAX = ArtifactCoordinate("javax.security.jacc", "javax.security.jacc-api") // 1.4 through 1.6
-        private val JAKARTA_JACC = ArtifactCoordinate("jakarta.security.jacc", "jakarta.security.jacc-api") // 1.6.1
-        private val JAKARTA = ArtifactCoordinate("jakarta.authorization", "jakarta.authorization-api") // 1.5.0, 2.0.0 and later
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.security.jacc", moduleName = "javax.security.jacc") // Repackaged OSGi bundle, appears to be EE 6
+        private val JAVAX = ArtifactCoordinate("javax.security.jacc", "javax.security.jacc-api", moduleName = "javax.security.jacc.api") // 1.4 through 1.6
+        private val JAKARTA_JACC = ArtifactCoordinate("jakarta.security.jacc", "jakarta.security.jacc-api", moduleName = "java.security.jacc") // 1.6.1
+        private val JAKARTA = ArtifactCoordinate("jakarta.authorization", "jakarta.authorization-api", moduleName = "jakarta.security.jacc") // 1.5.0, 2.0.0 and later
 
         private val SPECIFICATION_TO_AUTHORIZATION_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.5.0"),

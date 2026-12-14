@@ -45,6 +45,8 @@ The default capability resolution strategy is to select the artifact that provid
 
 Transforms automatically migrate JavaEE `javax` package references to `jakarta`, and is implemented using the [tomcat-jakartaee-migration](https://github.com/apache/tomcat-jakartaee-migration) tool. The benefit of using transforms over packaging or deployment time conversion, is that dependencies are transformed and used at build, test, development and runtime, avoiding the potential for unexpected runtime side effects that weren't seen during development.
 
+Descriptor editing is limited to root and multi-release `module-info.class` entries in the transformed library. Module names come from the specification's library coordinates (defaulting to the group) and follow its replacement rules, including JAXB's in-place upgrades. Tomcat's standalone class converter handles namespace conversion; its bundled BCEL library applies module names and merges colliding directives. A merged requirement is transitive if any original requirement is transitive, and static only if all originals are static.
+
 The transform eases migrations in ecosystems with legacy libraries that will not get `jakarta` compatible releases, or internal libraries that need to retain `javax` package references while applications roman-ride both package namespaces and multiple release lines would be prohibitive to maintain.
 
 Transforms apply tranparently when files are resolved from a Gradle configuration, so your IDE, runtime, test runtime and distribution dependencies will have the transformation applied when configured:

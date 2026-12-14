@@ -28,8 +28,8 @@ internal class Json : BasicImpl(
     SPECIFICATION_TO_JSON_VERSION
 ) {
     companion object {
-        private val JAVAX_GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.json") // Bundle. 1.0 through 1.1.4
-        private val JAKARTA_GLASSFISH = ArtifactCoordinate("org.glassfish", "jakarta.json") // Bundle. 1.1.5 and later
+        private val JAVAX_GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.json", moduleName = "javax.json") // Bundle. 1.0 through 1.1.4
+        private val JAKARTA_GLASSFISH = ArtifactCoordinate("org.glassfish", "jakarta.json", moduleName = "jakarta.json") // Bundle. 1.1.5 and later
 
         private val SPECIFICATION_TO_JSON_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.0.0"),

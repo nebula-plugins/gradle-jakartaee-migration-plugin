@@ -124,24 +124,29 @@ internal abstract class JakartaEeMigrationTransform : TransformAction<JakartaEeM
         migration.setDestination(tempFilePath.toFile())
         migration.eeSpecProfile = EESpecProfiles.EE
         migration.setEnableDefaultExcludes(false)
+        migration.addExclude("module-info.class")
         migration.setZipInMemory(transformInMemory)
 
-        migration.execute()
+        try {
+            migration.execute()
+            val descriptorsConverted = ModuleDescriptorMigration().rewriteArchive(tempFilePath)
 
-        if (migration.hasConverted()) {
-            val outputFile = outputs.file("${inputFile.nameWithoutExtension}-jakartaee.jar")
-            Files.move(tempFilePath, outputFile.toPath())
-            try {
-                // Fixed mode: the input's mode isn't part of the cache key, so copying it lets one
-                // agent's mode poison the build cache.
-                Files.setPosixFilePermissions(outputFile.toPath(), OUTPUT_PERMISSIONS)
-            } catch (e: UnsupportedOperationException) {
+            if (migration.hasConverted() || descriptorsConverted) {
+                val outputFile = outputs.file("${inputFile.nameWithoutExtension}-jakartaee.jar")
+                Files.move(tempFilePath, outputFile.toPath())
+                try {
+                    // Fixed mode: the input's mode isn't part of the cache key, so copying it lets one
+                    // agent's mode poison the build cache.
+                    Files.setPosixFilePermissions(outputFile.toPath(), OUTPUT_PERMISSIONS)
+                } catch (e: UnsupportedOperationException) {
+                }
+                LOGGER.debug("Transformed {} to JakartaEE {}", inputFile.name, outputFile.name)
+            } else {
+                LOGGER.debug("No JakartaEE transformation required for {}", inputFile.name)
+                outputs.file(inputFile)
             }
-            LOGGER.debug("Transformed {} to JakartaEE {}", inputFile.name, outputFile.name)
-        } else {
-            LOGGER.debug("No JakartaEE transformation required for {}", inputFile.name)
-            Files.delete(tempFilePath)
-            outputs.file(inputFile)
+        } finally {
+            Files.deleteIfExists(tempFilePath)
         }
     }
 

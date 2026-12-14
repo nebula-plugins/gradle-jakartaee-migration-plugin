@@ -30,8 +30,8 @@ internal class RestWebServices : BasicApi(
     SPECIFICATION_TO_RS_VERSION
 ) {
     companion object {
-        private val JAVAX_JSR311 = ArtifactCoordinate("javax.ws.rs", "jsr311-api") // 0.8 through 1.1.1
-        private val JAVAX = ArtifactCoordinate("javax.ws.rs", "javax.ws.rs-api") // 2.0 through 2.1.1
+        private val JAVAX_JSR311 = ArtifactCoordinate("javax.ws.rs", "jsr311-api", moduleName = "jsr311.api") // 0.8 through 1.1.1
+        private val JAVAX = ArtifactCoordinate("javax.ws.rs", "javax.ws.rs-api", moduleName = "java.ws.rs") // 2.0 through 2.1.1
         private val JAKARTA = ArtifactCoordinate("jakarta.ws.rs", "jakarta.ws.rs-api") // 2.1.2 and later
 
         private val SPECIFICATION_TO_RS_VERSION = mapOf(

@@ -31,7 +31,7 @@ internal class Interceptor : BasicApi(
 ) {
     companion object {
         private val JBOSS = ArtifactCoordinate("org.jboss.spec.javax.interceptor", "jboss-interceptors-api_1.1_spec") // 1.0.0.Beta1 through 1.0.1.Final
-        private val JAVAX = ArtifactCoordinate("javax.interceptor", "javax.interceptor-api") // 1.2 through 1.2.2
+        private val JAVAX = ArtifactCoordinate("javax.interceptor", "javax.interceptor-api", moduleName = "javax.interceptor.api") // 1.2 through 1.2.2
         private val JAKARTA = ArtifactCoordinate("jakarta.interceptor", "jakarta.interceptor-api") // 1.2.3 and later
 
         private val SPECIFICATION_TO_INTERCEPTOR_VERSION = mapOf(

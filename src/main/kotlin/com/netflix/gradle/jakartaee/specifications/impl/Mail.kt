@@ -30,11 +30,11 @@ internal class Mail : BasicImpl(
     SPECIFICATION_TO_MAIL_VERSION
 ) {
     companion object {
-        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.mail") // Repackaged OSGi bundle, appears to be EE 6
-        private val SUN_JAVAX = ArtifactCoordinate("com.sun.mail", "javax.mail") // 1.4.4 through 1.6.2
-        private val JAVAX = ArtifactCoordinate("javax.mail", "mail") // 1.3.2 through 1.4.7
-        private val JAKARTA_SUN = ArtifactCoordinate("com.sun.mail", "jakarta.mail") // 1.6.3 through 2.0.1
-        private val ANGUS = ArtifactCoordinate("org.eclipse.angus", "angus-mail") // Eclipse Implementation
+        private val GLASSFISH = ArtifactCoordinate("org.glassfish", "javax.mail", moduleName = "javax.mail") // Repackaged OSGi bundle, appears to be EE 6
+        private val SUN_JAVAX = ArtifactCoordinate("com.sun.mail", "javax.mail", moduleName = "java.mail") // 1.4.4 through 1.6.2
+        private val JAVAX = ArtifactCoordinate("javax.mail", "mail", moduleName = "mail") // 1.3.2 through 1.4.7
+        private val JAKARTA_SUN = ArtifactCoordinate("com.sun.mail", "jakarta.mail", moduleName = "jakarta.mail") // 1.6.3 through 2.0.1
+        private val ANGUS = ArtifactCoordinate("org.eclipse.angus", "angus-mail", moduleName = "org.eclipse.angus.mail") // Eclipse Implementation
 
         private val SPECIFICATION_TO_MAIL_VERSION = mapOf(
             SpecificationVersion.EE7 to ArtifactVersion("1.5.0"),

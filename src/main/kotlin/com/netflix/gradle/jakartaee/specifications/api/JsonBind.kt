@@ -28,7 +28,7 @@ internal class JsonBind : BasicApi(
     SPECIFICATION_TO_JSONB_VERSION
 ) {
     companion object {
-        private val JAVAX = ArtifactCoordinate("javax.json.bind", "javax.json.bind-api") // 1.0
+        private val JAVAX = ArtifactCoordinate("javax.json.bind", "javax.json.bind-api", moduleName = "java.json.bind") // 1.0
         private val JAKARTA = ArtifactCoordinate("jakarta.json.bind", "jakarta.json.bind-api") // 1.0.1 and later
 
         private val SPECIFICATION_TO_JSONB_VERSION = mapOf(

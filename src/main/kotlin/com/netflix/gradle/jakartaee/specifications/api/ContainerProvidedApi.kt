@@ -45,7 +45,7 @@ internal abstract class ContainerProvidedApi(
         )
 
         internal val TOMCAT_EMBED =
-            ArtifactCoordinate("org.apache.tomcat.embed", "tomcat-embed-core") // 7.0.0 and later
+            ArtifactCoordinate("org.apache.tomcat.embed", "tomcat-embed-core", moduleName = "org.apache.tomcat.embed.core") // 7.0.0 and later
     }
 
     override fun implementationVersionFor(artifactVersion: ArtifactVersionCoordinate): ArtifactVersion {
